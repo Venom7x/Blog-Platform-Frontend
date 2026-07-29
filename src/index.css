@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply antialiased;
+  }
+  ::selection {
+    @apply bg-brand-200 text-brand-900;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  .card {
+    @apply bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full font-medium transition-all duration-200
+      disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2
+      focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-950;
+  }
+  .btn-primary {
+    @apply btn bg-brand-500 text-white hover:bg-brand-600 focus-visible:ring-brand-500 px-5 py-2.5 text-sm;
+  }
+  .btn-secondary {
+    @apply btn bg-gray-100 text-gray-800 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-100
+      dark:hover:bg-gray-700 focus-visible:ring-gray-400 px-5 py-2.5 text-sm;
+  }
+  .btn-outline {
+    @apply btn border border-gray-300 dark:border-gray-700 text-gray-700 dark:text-gray-200
+      hover:bg-gray-50 dark:hover:bg-gray-800 px-5 py-2.5 text-sm;
+  }
+  .btn-danger {
+    @apply btn bg-red-500 text-white hover:bg-red-600 focus-visible:ring-red-500 px-5 py-2.5 text-sm;
+  }
+  .input-field {
+    @apply w-full rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900
+      px-4 py-2.5 text-sm placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-brand-500
+      focus:border-transparent transition;
+  }
+  .skeleton {
+    @apply relative overflow-hidden bg-gray-200 dark:bg-gray-800 rounded-xl;
+  }
+  .skeleton::after {
+    content: '';
+    @apply absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/40 dark:via-white/10 to-transparent animate-shimmer;
+  }
+  .glass {
+    @apply backdrop-blur-lg bg-white/70 dark:bg-gray-900/60 border border-white/20 dark:border-gray-800/50;
+  }
+}
